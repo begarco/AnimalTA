@@ -16,8 +16,15 @@ class Color_GUI:
     def refresh(self):
         # We first define what kind of backgroudn we want:
         Param_file = UserMessages.resource_path(os.path.join("AnimalTA", "Files", "Settings"))
-        with open(Param_file, 'rb') as fp:
-            Params = pickle.load(fp)
+        Params = {}
+        try:
+            with open(Param_file, 'rb') as fp:
+                Params = pickle.load(fp)
+        except (FileNotFoundError, EOFError, pickle.UnpicklingError):
+            Params["Color_GUI"] = "Light"
+
+        if "Color_GUI" not in Params:
+            Params["Color_GUI"] = "Light"
 
         if Params["Color_GUI"]=="Light":
             self.list_colors = {
