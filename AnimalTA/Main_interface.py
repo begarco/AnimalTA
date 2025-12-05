@@ -7,7 +7,9 @@ import urllib.request
 from tkinter import ttk
 import urllib.request
 import pickle
-from ctypes import windll
+import platform
+if platform.system() == 'Windows':
+    from ctypes import windll
 import threading
 import sys
 import tempfile
@@ -190,6 +192,8 @@ WS_EX_TOOLWINDOW=0x00000080
 
 
 def set_appwindow(root):
+    if platform.system() != 'Windows':
+        return
     hwnd = windll.user32.GetParent(root.winfo_id())
     style = windll.user32.GetWindowLongW(hwnd, GWL_EXSTYLE)
     style = style & ~WS_EX_TOOLWINDOW
@@ -273,7 +277,11 @@ root.overrideredirect(1)
 root.geometry("1250x720")
 root.geometry("+100+100")
 root.after(10, lambda: set_appwindow(root))
-root.iconbitmap(UserMessages.resource_path(os.path.join("AnimalTA","Files","Logo.ico")))
+
+try:
+    root.iconbitmap(UserMessages.resource_path(os.path.join("AnimalTA","Files","Logo.ico")))
+except:
+    pass
 
 Grid.rowconfigure(root,0,weight=1)
 Grid.columnconfigure(root,0,weight=1)

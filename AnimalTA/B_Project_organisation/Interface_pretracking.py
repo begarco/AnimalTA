@@ -22,7 +22,10 @@ import os
 from functools import partial
 import decord
 from copy import deepcopy
-from ctypes import windll
+try:
+    from ctypes import windll
+except ImportError:
+    windll = None
 from django.utils.crypto import get_random_string
 import copy
 import sys
@@ -1416,7 +1419,10 @@ class Interface(Frame):
 
     def remove_Fus(self, event):
         #If the user clicks on anything else than a video or the concatenate button, we cancel the concatenation
-        event.widget.focus_set()
+        try:
+            event.widget.focus_set()
+        except AttributeError:
+            pass
         if self.wait_for_vid:
             self.fus_video()
         self.update_selections()

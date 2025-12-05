@@ -12,10 +12,20 @@ https://github.com/spmallick/learnopencv/blob/master/VideoStabilization/video_st
 
 
 #Import language
-f = open(UserMessages.resource_path(os.path.join("AnimalTA","Files","Language")), "r", encoding="utf-8")
-Language=f.read()
-f.close()
-Messages = UserMessages.Mess[Language]
+try:
+    f = open(UserMessages.resource_path(os.path.join("AnimalTA","Files","Language")), "r", encoding="utf-8")
+    Language=f.read()
+    f.close()
+except:
+    Language="en"
+
+try:
+    Messages = UserMessages.Mess[Language]
+except KeyError:
+    # Fallback if language code is invalid or "en" is not the key
+    # We take the first available language
+    Language = list(UserMessages.Mess.keys())[0]
+    Messages = UserMessages.Mess[Language]
 
 def find_pts(Vid, Prem_Im, minDistance=30,  blockSize=3, quality=0.05,maxCorners=200):
     '''

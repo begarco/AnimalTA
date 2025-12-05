@@ -1,0 +1,17 @@
+beepy
+decord
+django
+matplotlib
+numpy
+opencv-python
+pandas
+pandastable
+pillow
+psutil
+pyinstaller
+pyautogui
+scikit-image
+scikit-learn
+scipy
+simpleaudio
+tksheet
